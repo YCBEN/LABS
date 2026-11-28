@@ -105,3 +105,21 @@ management design.
 | Switch | `ovs-ofctl dump-ports br0` | counters rise |
 | Firewall | `ifconfig vtnet2` (OPNsense shell) | status: active |
 | Timing | ping reply time | above 0.1 ms |
+
+## Incident 7: VLAN interface address on the parent card (Phase 2)
+
+**Symptom.** Ping to 10.250.10.1 returned "Destination Host Unreachable" from 10.250.99.1,
+while 10.250.20.1 and 10.250.21.1 answered.
+
+**Evidence.** In the OPNsense shell, vlan01 had no IPv4 address, `netstat -rn` showed the
+10.250.10.0/24 route and the address on vtnet0 (the parent card), and the Assignments page
+still displayed an Apply button.
+
+**Cause.** The interface was first assigned to vtnet0; the change to vlan01 was saved but not
+applied, so the running system kept the address on the parent.
+
+**Fix.** Click Apply, reload L1_CONTROL, confirm Device = vlan01 with 10.250.10.1/24, check
+with `ifconfig vtnet0 | grep inet` (empty) and `ifconfig vlan01 | grep inet`.
+
+**Also.** Pinging the firewall's VLAN addresses from the VM needs a route:
+`ip route add 10.250.0.0/16 via 10.250.99.1 dev tap0` (now in start-lab.sh).

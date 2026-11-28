@@ -7,5 +7,6 @@ if ip -br link | grep -qE '^br-(l0|l1|acc)'; then
 ip link show tap0 >/dev/null 2>&1 || sudo ip tuntap add dev tap0 mode tap user "$USER"
 sudo ip link set tap0 up
 ip -4 addr show tap0 | grep -q 10.250.99.250 || sudo ip addr add 10.250.99.250/24 dev tap0
+ip route show 10.250.0.0/16 | grep -q 10.250.99.1 || sudo ip route add 10.250.0.0/16 via 10.250.99.1 dev tap0
 ip -br addr show tap0
 ip route get 10.250.99.1 | head -1

@@ -24,3 +24,10 @@
 - Design change: management no longer uses a VLAN on the switch (see ip-vlan-plan.md).
 - Next: disable the placeholder WAN, create VLAN interfaces 100, 200 and 210, then Part 2.
 - LAB1 stays strictly air-gapped; outbound-only access is left to a later lab.
+
+- Part 1 done: OPNsense interfaces L1_CONTROL (vlan01, tag 100, 10.250.10.1), L2_HMI (vlan02,
+  tag 200, 10.250.20.1) and L2_EWS (vlan03, tag 210, 10.250.21.1) on the trunk card vtnet0;
+  WAN disabled; management on vtnet2 (10.250.99.1). The VM reaches the lab through a route
+  10.250.0.0/16 via 10.250.99.1. All three addresses answer a ping.
+- Issue met: the L1_CONTROL address was first applied to the parent card vtnet0 and the
+  assignment change was not applied until the Apply button was clicked.
