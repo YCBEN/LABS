@@ -31,3 +31,6 @@
   10.250.0.0/16 via 10.250.99.1. All three addresses answer a ping.
 - Issue met: the L1_CONTROL address was first applied to the parent card vtnet0 and the
   assignment change was not applied until the Apply button was clicked.
+
+- Part 2: FUXA HMI container (frangoteam/fuxa) on VLAN 200 via OVS eth5, 10.250.20.11,
+  gateway 10.250.20.1; web UI answers on port 1881 through the firewall.

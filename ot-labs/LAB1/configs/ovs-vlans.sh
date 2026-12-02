@@ -5,3 +5,4 @@ ovs-vsctl set port eth1 tag=100                 # PLC1 control NIC
 ovs-vsctl set port eth2 tag=90                  # PLC1 fieldbus NIC
 ovs-vsctl set port eth3 tag=90                  # field-sim
 ovs-vsctl show
+ovs-vsctl set port eth5 tag=200   # FUXA HMI
