@@ -123,3 +123,24 @@ with `ifconfig vtnet0 | grep inet` (empty) and `ifconfig vlan01 | grep inet`.
 
 **Also.** Pinging the firewall's VLAN addresses from the VM needs a route:
 `ip route add 10.250.0.0/16 via 10.250.99.1 dev tap0` (now in start-lab.sh).
+
+## Incident 8: rule with the service port in "Source Port" (Phase 2)
+
+**Symptom.** An enabled and applied rule (EWS to PLC 8080) let nothing through; curl timed out.
+**Cause.** Source Port was set to 8080. Clients use a random source port, so the rule matched
+nothing and default deny applied. **Fix.** Source port "any"; the service goes in the
+destination port.
+
+## Incident 9: a test that lied (Phase 2)
+
+**Symptom.** `nc -z ... && echo open || echo blocked` printed "blocked" in the HMI container.
+**Cause.** `nc` is not installed there, so the command failed and the `||` branch ran.
+**Fix.** Test with Node's socket (present in the container); distinguish open, timeout
+(firewall drop) and ECONNREFUSED (reached the host, port closed). Lesson: a negative test must
+be able to tell "blocked" from "the tool is missing".
+
+## Incident 10: container names differ from node names (Phase 2)
+
+`docker ps -qf name=GNS3.FUXA` found nothing because the node is called SCADA on the canvas;
+docker then read the next word as the container name. Always check names with
+`docker ps --format '{{.Names}}'` first.

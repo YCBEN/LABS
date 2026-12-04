@@ -65,8 +65,8 @@ flowchart TB
 |---|---|---|
 | 0 | Host, tools, images, documentation | Done |
 | 1 | Level 0/1: PLC and field simulator on the switch | Done |
-| 2 | OPNsense firewall and Level 2 (HMI, SCADA, EWS) | In progress |
-| 3 | Level 3 services (historian, patch repo, NTP/syslog) | Planned |
+| 2 | OPNsense firewall and Level 2 (HMI, SCADA, EWS) | Done |
+| 3 | Level 3 services (historian, patch repo, NTP/syslog) | In progress |
 | 4 | Malcolm traffic monitoring | Planned |
 | 5 | MISP and threat-intel integration | Planned |
 | 6 | Air-gap hardening and transfer station | Planned |

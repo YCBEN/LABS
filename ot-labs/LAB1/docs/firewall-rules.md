@@ -12,3 +12,13 @@ allowed service.
 
 Lesson: a rule with the service port in "Source Port" matches nothing, because clients use a
 random source port.
+
+| Rule | Interface | Behaviour | Tested |
+|---|---|---|---|
+| 1a | LAN (management) | JUMP_HOST to HMI_HOSTS, TCP 1881 | 200 |
+| 1b | LAN (management) | JUMP_HOST to EWS_HOSTS, TCP 8080 (EWS forwards to the PLC UI) | 302 |
+| 6 | L1_CONTROL | PLC_HOSTS to any: block and log | PLC to HMI timeout |
+| 8 | all | Default deny, logged (Firewall > Settings > Advanced) | red entries in live view |
+
+The default allow rules on the management interface are disabled, not deleted. Rules 4, 5 and
+7 wait for Level 3 (Phase 3). The full test matrix is in test-results-phase2.md.
