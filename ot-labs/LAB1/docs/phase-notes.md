@@ -34,3 +34,6 @@
 
 - Part 2: FUXA HMI container (frangoteam/fuxa) on VLAN 200 via OVS eth5, 10.250.20.11,
   gateway 10.250.20.1; web UI answers on port 1881 through the firewall.
+
+- FUXA tank view: device plc1 (Modbus TCP 10.250.10.11:502), tags level (input register 100)
+  and pump (coil 800), view "Tank" with gauge and pump lamp; polling passes rule 2.
