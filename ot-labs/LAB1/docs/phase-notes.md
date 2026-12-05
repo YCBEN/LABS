@@ -37,3 +37,10 @@
 
 - FUXA tank view: device plc1 (Modbus TCP 10.250.10.11:502), tags level (input register 100)
   and pump (coil 800), view "Tank" with gauge and pump lamp; polling passes rule 2.
+
+## Phase 3 (in progress)
+
+- Switch extended from 8 to 16 adapters; the trunk to OPNsense now carries 100, 200, 210, 300,
+  310 and 400. GNS3 refuses to change the adapter count while links are attached, so the six
+  links were deleted and redrawn on the same ports; the Phase 2 test matrix passed again
+  (12 of 12). A backup of the project was taken first.
