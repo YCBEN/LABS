@@ -44,3 +44,9 @@
   310 and 400. GNS3 refuses to change the adapter count while links are attached, so the six
   links were deleted and redrawn on the same ports; the Phase 2 test matrix passed again
   (12 of 12). A backup of the project was taken first.
+
+- Phase 3: NTP and syslog host (chrony and rsyslog, image otlab-ntp-syslog) on VLAN 300 at
+  10.250.30.12 via switch port eth8. Rule 5 lets the PLC, HMI and EWS zones use UDP 123 and 514
+  on it; test script configs/test-phase3.sh: 7 of 7 PASS (time from three zones, syslog from
+  three zones, TCP 22 blocked and logged by the default deny).
+- Rules 2 and 6 are floating rules; rule 6 matches TCP only, so it does not affect rule 5 (UDP).
