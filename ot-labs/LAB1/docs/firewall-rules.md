@@ -22,3 +22,10 @@ random source port.
 
 The default allow rules on the management interface are disabled, not deleted. Rules 4, 5 and
 7 wait for Level 3 (Phase 3). The full test matrix is in test-results-phase2.md.
+
+| Rule | Interface | Behaviour | Tested |
+|---|---|---|---|
+| 5 | L1_CONTROL, L2_HMI, L2_EWS | each zone net to NTP_SYSLOG_HOST, UDP NTP_SYSLOG_PORTS (123, 514) | see test-results-phase3.md |
+
+Rules 2 and 6 are implemented as floating rules (evaluated before the interface rules); rule 6
+matches TCP only, so it does not interfere with rule 5, which is UDP.

@@ -7,3 +7,4 @@ ovs-vsctl set port eth3 tag=90               # field simulator
 ovs-vsctl set port eth5 tag=200              # FUXA HMI
 ovs-vsctl set port eth6 tag=210              # EWS
 ovs-vsctl show
+ovs-vsctl set port eth8 tag=300   # NTP and syslog host
