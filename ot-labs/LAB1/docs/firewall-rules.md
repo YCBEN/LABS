@@ -29,3 +29,7 @@ The default allow rules on the management interface are disabled, not deleted. R
 
 Rules 2 and 6 are implemented as floating rules (evaluated before the interface rules); rule 6
 matches TCP only, so it does not interfere with rule 5, which is UDP.
+
+| Rule | Interface | Behaviour | Tested |
+|---|---|---|---|
+| 1c | LAN | JUMP_HOST to MISP_HOST, TCP 8443 | 302 from the jump host; EWS to 8443 filtered |

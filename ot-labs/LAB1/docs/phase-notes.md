@@ -50,3 +50,9 @@
   on it; test script configs/test-phase3.sh: 7 of 7 PASS (time from three zones, syslog from
   three zones, TCP 22 blocked and logged by the default deny).
 - Rules 2 and 6 are floating rules; rule 6 matches TCP only, so it does not affect rule 5 (UDP).
+
+- Phase 3: MISP (misp-docker stack: core, nginx, modules, MariaDB, Valkey) reachable at
+  https://10.250.30.10:8443. Only misp-nginx has a lab address (macvlan on tap1, switch eth9,
+  VLAN 300); the stack's own network is internal, so it has no path to the internet. Rule 1c
+  lets the jump host reach it (alias MISP_HOST, HTTPS_PORT = 8443). Lesson: the web server
+  refused to start with an https BASE_URL until a certificate existed in ssl/.
