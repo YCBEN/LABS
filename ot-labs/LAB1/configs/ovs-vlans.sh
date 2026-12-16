@@ -9,3 +9,4 @@ ovs-vsctl set port eth6 tag=210              # EWS
 ovs-vsctl show
 ovs-vsctl set port eth8 tag=300   # NTP and syslog host
 ovs-vsctl set port eth9 tag=300   # MISP cable
+ovs-vsctl set port eth11 tag=310   # historian

@@ -56,3 +56,6 @@
   VLAN 300); the stack's own network is internal, so it has no path to the internet. Rule 1c
   lets the jump host reach it (alias MISP_HOST, HTTPS_PORT = 8443). Lesson: the web server
   refused to start with an https BASE_URL until a certificate existed in ssl/.
+
+- Phase 3: FUXA stores the tags level and pump in the InfluxDB historian every 10 seconds
+  through rule 4; a query on the historian returns recent values.
