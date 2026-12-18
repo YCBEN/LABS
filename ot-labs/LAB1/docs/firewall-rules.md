@@ -33,3 +33,7 @@ matches TCP only, so it does not interfere with rule 5, which is UDP.
 | Rule | Interface | Behaviour | Tested |
 |---|---|---|---|
 | 1c | LAN | JUMP_HOST to MISP_HOST, TCP 8443 | 302 from the jump host; EWS to 8443 filtered |
+
+The built-in "Default allow LAN to any" rules were removed from the management interface; its
+only passes are the narrow rules 1a, 1b and 1c plus OPNsense's built-in anti-lockout rule. The
+Phase 2 test caught it when it came back: tests 1x (no direct PLC access) and 1z (no ping).

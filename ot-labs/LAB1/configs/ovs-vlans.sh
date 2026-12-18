@@ -10,3 +10,5 @@ ovs-vsctl show
 ovs-vsctl set port eth8 tag=300   # NTP and syslog host
 ovs-vsctl set port eth9 tag=300   # MISP cable
 ovs-vsctl set port eth11 tag=310   # historian
+ovs-vsctl set port eth12 tag=310   # patch repository
+ovs-vsctl set port eth13 tag=400   # sandbox
