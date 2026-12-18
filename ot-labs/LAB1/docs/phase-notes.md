@@ -59,3 +59,11 @@
 
 - Phase 3: FUXA stores the tags level and pump in the InfluxDB historian every 10 seconds
   through rule 4; a query on the historian returns recent values.
+
+## Phase 3 done
+
+- Level 3 services: NTP and syslog host, MISP, InfluxDB historian (FUXA pushes tags through rule 4),
+  patch repository and a sandbox that may fetch patches but reach nothing else (rules 9 and 7).
+- Incident: the broad "Default allow LAN to any" rule reappeared on the management interface;
+  the Phase 2 test caught it (tests 1x and 1z). Lessons: re-run the matrices after every
+  change, and a rule's name is not a test's name.

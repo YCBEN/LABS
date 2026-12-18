@@ -37,3 +37,17 @@ matches TCP only, so it does not interfere with rule 5, which is UDP.
 The built-in "Default allow LAN to any" rules were removed from the management interface; its
 only passes are the narrow rules 1a, 1b and 1c plus OPNsense's built-in anti-lockout rule. The
 Phase 2 test caught it when it came back: tests 1x (no direct PLC access) and 1z (no ping).
+
+## Level 3 rules (Phase 3)
+
+| Rule | Interface | Behaviour | Tested |
+|---|---|---|---|
+| 1c | LAN | JUMP_HOST to MISP_HOST, TCP 8443 | 302; EWS to 8443 blocked |
+| 4 | L2_HMI | HMI_HOSTS to HISTORIAN_HOST, TCP 8086 (data moves up) | HMI open, EWS blocked, data stored |
+| 5 | L1_CONTROL, L2_HMI, L2_EWS | each zone to NTP_SYSLOG_HOST, UDP 123 and 514 | time and syslog from three zones |
+| 9 | SANDBOX | SANDBOX_HOST to PATCH_REPO, TCP 80 | patch downloaded, checksum verified |
+| 7 | SANDBOX | SANDBOX_HOST to LIVE_ZONES: block and log (below rule 9) | PLC, HMI, historian, MISP all blocked |
+
+Level 3 hosts: NTP and syslog 10.250.30.12 (eth8), MISP 10.250.30.10 (eth9 via tap1), historian
+10.250.31.10 (eth11), patch repository 10.250.31.20 (eth12), sandbox 10.250.40.10 (eth13).
+Test script: configs/test-phase3.sh; results in test-results-phase3.md.

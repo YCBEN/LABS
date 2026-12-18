@@ -1,14 +1,14 @@
 # Phase 2 conduit test results
 
-Run: 2026-12-04 00:17 UTC
+Run: 2026-12-18 22:31 UTC
 
 | Test | Expected | Actual | Result |
 |---|---|---|---|
 | 1a Jump host to HMI web 1881 | 200 | 200 | PASS |
 | 1b Jump host to EWS 8080 (PLC UI) | 302 | 302 | PASS |
-| 1c Jump host to PLC 8080 direct | 000 | 000 | PASS |
-| 1d Jump host to firewall GUI 443 | 200 | 200 | PASS |
-| 1e Jump host ping to HMI | none | none | PASS |
+| 1x Jump host to PLC 8080 direct (must stay blocked) | 000 | 000 | PASS |
+| 1y Jump host to firewall GUI 443 (built-in rule) | 200 | 200 | PASS |
+| 1z Jump host ping to HMI (must get no reply) | none | none | PASS |
 | 2a HMI to PLC Modbus 502 | open | open | PASS |
 | 2b HMI to PLC web 8080 | blocked | blocked | PASS |
 | 2c HMI to EWS 8080 | blocked | blocked | PASS |
