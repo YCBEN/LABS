@@ -31,7 +31,7 @@ check "R1c Jump host to MISP web 8443"    302     "$(vm_http https://10.250.30.1
 check "R1c2 EWS to MISP 8443"             blocked "$(nm "$EWS" 10.250.30.10 8443)"
 check "R4a HMI to historian 8086"         open    "$(hmi_tcp 10.250.31.10 8086)"
 check "R4b EWS to historian 8086"         blocked "$(nm "$EWS" 10.250.31.10 8086)"
-check "R4c tags stored in the historian"  stored  "$(docker exec "$HIST" influx query --org lab --token lab-token-123456 'from(bucket:"tank") |> range(start:-5m) |> limit(n:1)' 2>/dev/null | grep -q _value && echo stored || echo empty)"
+check "R4c tags stored in the historian"  stored  "$(docker exec "$HIST" influx query --org lab --token "$INFLUX_TOKEN" 'from(bucket:"tank") |> range(start:-5m) |> limit(n:1)' 2>/dev/null | grep -q _value && echo stored || echo empty)"
 check "R9 sandbox gets patch, checksum ok" ok     "$(docker exec "$SBX" sh -c 'cd /tmp && curl -s -m 4 -O http://10.250.31.20/patches/example-patch-1.0.txt && curl -s -m 4 -O http://10.250.31.20/patches/SHA256SUMS && sha256sum -c SHA256SUMS >/dev/null 2>&1 && echo ok || echo fail')"
 check "R7a sandbox to PLC 8080"           blocked "$(nm "$SBX" 10.250.10.11 8080)"
 check "R7b sandbox to HMI 1881"           blocked "$(nm "$SBX" 10.250.20.11 1881)"
