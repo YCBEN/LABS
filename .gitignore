@@ -6,3 +6,14 @@
 pcap/
 .env
 *.log
+
+# LAB2 : secrets et gros fichiers
+*.key
+*.pem
+*.iso
+*.ova
+*.vmdk
+*.pcap
+**/config.txt
+**/.env
+LAB2-rpam-bastion/evidence/*.mp4
