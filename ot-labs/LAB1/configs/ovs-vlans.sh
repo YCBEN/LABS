@@ -12,3 +12,7 @@ ovs-vsctl set port eth11 tag=310   # historian
 ovs-vsctl set port eth12 tag=310   # patch repository
 ovs-vsctl set port eth13 tag=400   # sandbox
 ovs-vsctl show
+# SPAN mirror to Malcolm: trunk and PLC fieldbus, both directions, output on eth7 (no tag)
+ovs-vsctl clear Port eth7 tag
+ovs-vsctl clear Bridge br0 mirrors
+ovs-vsctl -- --id=@o get Port eth7 -- --id=@a get Port eth0 -- --id=@b get Port eth2 -- --id=@m create Mirror name=span0 select-src-port=@a,@b select-dst-port=@a,@b output-port=@o -- set Bridge br0 mirrors=@m

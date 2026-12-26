@@ -10,6 +10,9 @@ sudo ip link set tap0 up
 ip -4 addr show tap0 | grep -q 10.250.99.250 || sudo ip addr add 10.250.99.250/24 dev tap0
 ip route show 10.250.0.0/16 | grep -q 10.250.99.1 || sudo ip route add 10.250.0.0/16 via 10.250.99.1 dev tap0
 
+ip link show tap2 >/dev/null 2>&1 || sudo ip tuntap add dev tap2 mode tap user "$USER"
+sudo ip link set tap2 up promisc on arp off
+sudo sysctl -qw net.ipv6.conf.tap2.disable_ipv6=1
 ip -br addr show tap0
 ip route get 10.250.99.1 | head -1
 
