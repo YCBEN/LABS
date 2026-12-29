@@ -74,3 +74,8 @@
 - Malcolm 26.12.1: web page on 10.250.30.11 (rule 1d), internal default network, netsniff
   capture and Zeek and Suricata live on tap2. Strelka left out (backend image failed with
   "unable to find user root"), so no file scanning.
+
+## Phase 4 done
+
+- Malcolm shows the HMI to PLC Modbus traffic and blocked attempts from the EWS zone.
+- MISP and Malcolm are run one at a time when memory is tight.

@@ -51,3 +51,7 @@ Phase 2 test caught it when it came back: tests 1x (no direct PLC access) and 1z
 Level 3 hosts: NTP and syslog 10.250.30.12 (eth8), MISP 10.250.30.10 (eth9 via tap1), historian
 10.250.31.10 (eth11), patch repository 10.250.31.20 (eth12), sandbox 10.250.40.10 (eth13).
 Test script: configs/test-phase3.sh; results in test-results-phase3.md.
+
+| Rule | Interface | Behaviour | Tested |
+|---|---|---|---|
+| 1d | LAN | JUMP_HOST to MALCOLM_HOST, TCP 443 | login page from the VM; EWS filtered |
