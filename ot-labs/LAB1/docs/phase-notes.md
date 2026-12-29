@@ -67,3 +67,10 @@
 - Incident: the broad "Default allow LAN to any" rule reappeared on the management interface;
   the Phase 2 test caught it (tests 1x and 1z). Lessons: re-run the matrices after every
   change, and a rule's name is not a test's name.
+
+## Phase 4 (in progress)
+
+- Capture: switch mirror of eth0 and eth2 to eth7, third Cloud node, VM interface tap2.
+- Malcolm 26.12.1: web page on 10.250.30.11 (rule 1d), internal default network, netsniff
+  capture and Zeek and Suricata live on tap2. Strelka left out (backend image failed with
+  "unable to find user root"), so no file scanning.

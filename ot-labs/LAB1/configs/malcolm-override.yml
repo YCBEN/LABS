@@ -1,0 +1,18 @@
+services:
+  strelka-backend:
+    profiles: !override ["disabled"]
+  strelka-frontend:
+    profiles: !override ["disabled"]
+  strelka-manager:
+    profiles: !override ["disabled"]
+  nginx-proxy:
+    ports: !reset []
+    networks:
+      default: {}
+      misp_lab:
+        ipv4_address: 10.250.30.11
+networks:
+  default:
+    internal: true
+  misp_lab:
+    external: true
